@@ -21,7 +21,7 @@ npm pack --dry-run
 
 `extensions/actor-subagents/index.ts` is the pi entry point and imperative shell. It registers the foreground tools, commands, renderer, and lifecycle handlers; creates headless child sessions through the pi SDK; and connects them to the pure orchestration core.
 
-A spawn request is checked by `engine.ts`, resolved by `resolve-model.ts`, constructed by `spawner.ts`, and given the tools from `agent-tools.ts` as pi `customTools`. Child extension discovery is disabled. The entry point reads `settings.json` on every spawn and supplies the `childExtensions` paths and the `childExtensionStatusKeys` filter. Missing or invalid settings are an empty capability set.
+A spawn request is checked by `engine.ts`, resolved by `resolve-model.ts`, constructed by `spawner.ts`, and given the tools from `agent-tools.ts` as pi `customTools`. Its agent preamble (`agent-system-prompt.ts`) is appended to Pi's own system prompt through the loader's `appendSystemPromptOverride` (`child-prompt.ts`), so a child keeps the foreground's global prompt sections, including extensions' `promptGuidelines`. Child extension discovery is disabled. The entry point reads `settings.json` on every spawn and supplies the `childExtensions` paths and the `childExtensionStatusKeys` filter. Missing or invalid settings are an empty capability set.
 
 `settings.ts` parses that one file (`parseSettings`, pure). The file is flat — `maxAgents`, `maxSpawnDepth`, `childExtensions`, `childExtensionStatusKeys` at the top level — while the parsed `Settings` groups the two limits as `caps`, which is what the engine is constructed from. The limits fall back per field to `DEFAULT_CAPS` and are read once, when `getEngine()` builds the reload-surviving singleton — changed limits therefore apply at the next pi start. `childExtensions` is fail-closed and re-read per spawn. `childExtensionStatusKeys` is display-only, fail-open (missing or invalid shows every key) and re-read per spawn.
 
@@ -67,6 +67,8 @@ Extension paths below are relative to `extensions/actor-subagents/`.
 - `lifecycle-notice.ts`: pure rule for who is told about a pause, resume, kill or error, and what
 - `pi-silent-append.test.ts`: installed Pi contract that a `triggerTurn: false` custom message on an idle session appends without a turn
 - `tool-timestamp.ts`: pure tool-result stamper (wall-clock start + finish times)
+- `child-prompt.ts`: the child's prompt options for Pi's resource loader (agent preamble appended after Pi's prompt)
+- `pi-child-prompt.test.ts`: installed Pi contract that a child keeps Pi's prompt sections, extension `promptGuidelines`, `APPEND_SYSTEM.md` and `AGENTS.md`, with the preamble after the append prompt
 - `roster-widget.ts`: native mouse routing from persistent roster rows to the shared panel lifecycle in `index.ts`
 - `roster-entries.ts`: one roster row per agent, shared by the persistent roster and the panel
 - `bind-headless-extensions.ts`, `extension-status.ts`: unattended child extension binding with status capture, and the pure status sanitizer/formatters
