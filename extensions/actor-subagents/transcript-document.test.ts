@@ -205,3 +205,14 @@ test("an unchanged transcript is not re-assembled (what makes scrolling cheap)",
 	doc.render(100);
 	assert.equal(renders, 4); // both user components re-rendered (their own caches still apply)
 });
+
+test("accepts components whose render() returns readonly cached lines", () => {
+	const { factory } = recordingFactory();
+	const frozenLines: readonly string[] = Object.freeze(["user:hi"]);
+	const doc = new TranscriptDocument({
+		...factory,
+		user: () => ({ render: () => frozenLines }),
+	});
+	doc.sync({ messages: [{ role: "user", content: "hi" }] });
+	assert.deepEqual(doc.render(80), ["user:hi"]);
+});

@@ -23,9 +23,9 @@ export interface RawMessage {
 	display?: boolean;
 }
 
-/** Anything the document can render; mirrors pi-tui's Component minus the input parts. */
+/** Anything the document can render; mirrors pi-tui's Component minus the input parts. Readonly accepts both pi-tui >=1.6 cached arrays and mutable arrays. */
 export interface TranscriptComponent {
-	render(width: number): string[];
+	render(width: number): readonly string[];
 }
 
 /** A pi AssistantMessageComponent (or a test double): its content is updated in place. */
@@ -134,7 +134,7 @@ export class TranscriptDocument {
 	}
 
 	/** A render failure degrades to a marker line; it must never take the panel down. */
-	private renderComponent(component: TranscriptComponent, width: number): string[] {
+	private renderComponent(component: TranscriptComponent, width: number): readonly string[] {
 		try {
 			return component.render(width);
 		} catch {
