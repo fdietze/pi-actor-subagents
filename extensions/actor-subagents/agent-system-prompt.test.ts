@@ -33,7 +33,8 @@ test("preamble distinguishes readable prose, human turns and batched replies fro
 
 test("backbrief externalizes the child's model of the task ", () => {
 	const out = agentSystemPrompt("worker", "Be brief.", "lead");
-	assert.match(out, /unless the task waives the backbrief/);
+	assert.match(out, /Before starting a task from your spawner — backbrief it:/);
+	assert.doesNotMatch(out, /waive|skip the backbrief/);
 	assert.match(out, /without changing anything/);
 	assert.match(out, /numbered assumptions/);
 	assert.match(out, /what most likely makes this fail/);

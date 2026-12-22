@@ -156,7 +156,7 @@ export function makeAgentTools(
         // would sit idle forever. Requiring the task removes that dead-on-arrival state.
         message: Type.String({
           description:
-            "The task, submitted as the new agent's first message after spawn: the goal and why it matters, what counts as done and the evidence you expect, constraints and what must not happen, which decisions it may take alone, where the relevant context is, and whether it may skip the backbrief.",
+            "The task, submitted as the new agent's first message after spawn: the goal and why it matters, what counts as done and the evidence you expect, constraints and what must not happen, which decisions it may take alone, and where the relevant context is.",
         }),
       }),
       execute: async (_id, args) => {

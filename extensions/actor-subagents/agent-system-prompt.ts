@@ -34,7 +34,7 @@ export function agentSystemPrompt(
     "to the intended recipient. Thinking is omitted from peer history.",
     "History is clipped text, not a complete transcript or effective system prompt.",
     "",
-    "Before starting a task from your spawner — backbrief it, unless the task waives the backbrief:",
+    "Before starting a task from your spawner — backbrief it:",
     "- First investigate briefly, without changing anything and only as far as the backbrief needs.",
     `- Then send_message to "${spawnedBy}": (1) the goal and what counts as done, in your own words; (2) numbered assumptions you would otherwise act on silently; (3) your plan in a few steps; (4) what most likely makes this fail; (5) only the questions you cannot resolve yourself.`,
     "- Then END YOUR TURN and wait. Begin the work only after your spawner replies with a go-ahead.",
